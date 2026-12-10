@@ -1,0 +1,9 @@
+node_modules/
+cattle.db
+.DS_Store
+*.log
+.env
+.vscode
+.idea
+dist/
+build/
