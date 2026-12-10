@@ -1,19 +1,73 @@
 {
   "name": "cattle-family-tree",
   "version": "1.0.0",
-  "description": "Self-hosted cattle family tree tracker",
-  "main": "server.js",
+  "description": "Self-hosted cattle family tree tracker - Desktop Application",
+  "main": "main.js",
+  "author": "Cattle Family Tree",
+  "homepage": "./",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
     "sample": "node load-sample-data.js",
     "reset": "rm -f cattle.db && echo 'Database reset. Run npm start to initialize.'",
-    "clean": "rm -f cattle.db *.log"
+    "clean": "rm -f cattle.db *.log",
+    "electron": "electron .",
+    "electron-dev": "electron . --inspect=5858",
+    "electron-build": "electron-builder",
+    "build": "npm run electron-build -- --publish never",
+    "build-win": "npm run electron-build -- --win",
+    "build-mac": "npm run electron-build -- --mac",
+    "build-linux": "npm run electron-build -- --linux"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "sqlite3": "^5.1.6",
+    "body-parser": "^1.20.2",
     "cors": "^2.8.5",
-    "body-parser": "^1.20.2"
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.cattlefamilytree.app",
+    "productName": "Cattle Family Tree",
+    "files": [
+      "main.js",
+      "preload.js",
+      "public/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cattle Family Tree"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office"
+    }
   }
 }
