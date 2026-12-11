@@ -12,43 +12,88 @@
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: #f5f7fa;
       min-height: 100vh;
       padding: 20px;
+      color: #2c3e50;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    body.cattle-view {
+      background-image: linear-gradient(135deg, rgba(44, 62, 80, 0.75) 0%, rgba(52, 73, 94, 0.75) 100%), url('/img/cattle-stockphoto.jpg');
+    }
+
+    body.horse-view {
+      background-image: linear-gradient(135deg, rgba(44, 62, 80, 0.75) 0%, rgba(52, 73, 94, 0.75) 100%), url('/img/horses-stockphoto.jpg');
     }
 
     .container {
       max-width: 1400px;
       margin: 0 auto;
       background: white;
-      border-radius: 10px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
       overflow: hidden;
     }
 
     header {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
       color: white;
-      padding: 30px;
+      padding: 40px 30px;
       text-align: center;
     }
 
     header h1 {
       font-size: 2.5em;
       margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
     header p {
-      font-size: 1.1em;
-      opacity: 0.9;
+      font-size: 1em;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+      justify-content: center;
+    }
+
+    .nav-tab {
+      padding: 12px 28px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid transparent;
+      color: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.95em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .nav-tab.active {
+      background: white;
+      color: #2c3e50;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     main {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding: 30px;
+      gap: 25px;
+      padding: 35px;
       min-height: calc(100vh - 200px);
     }
 
@@ -59,248 +104,286 @@
     }
 
     .section {
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 20px;
+      border: 1px solid #e8eef5;
+      border-radius: 12px;
+      padding: 25px;
       overflow-y: auto;
       max-height: 70vh;
+      background: #fafbfc;
     }
 
     .section h2 {
-      color: #667eea;
+      color: #2c3e50;
       margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #667eea;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #3498db;
+      font-size: 1.5em;
+      font-weight: 700;
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
-      margin-bottom: 5px;
-      color: #333;
-      font-weight: 500;
+      margin-bottom: 7px;
+      color: #34495e;
+      font-weight: 600;
+      font-size: 0.95em;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-size: 1em;
+      padding: 12px 14px;
+      border: 2px solid #e1e8ed;
+      border-radius: 8px;
+      font-size: 0.95em;
       font-family: inherit;
-      transition: border-color 0.3s;
+      transition: all 0.3s ease;
+      background: white;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+      border-color: #3498db;
+      box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+      background: white;
+    }
+
+    input:disabled, select:disabled {
+      background: #f5f7fa;
+      color: #95a5a6;
     }
 
     .button-group {
       display: flex;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 12px;
+      margin-top: 25px;
     }
 
     button {
       flex: 1;
-      padding: 12px 20px;
+      padding: 13px 24px;
       border: none;
-      border-radius: 5px;
-      font-size: 1em;
+      border-radius: 8px;
+      font-size: 0.95em;
       cursor: pointer;
-      font-weight: 600;
-      transition: all 0.3s;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .btn-primary {
-      background: #667eea;
+      background: #3498db;
       color: white;
     }
 
     .btn-primary:hover {
-      background: #5568d3;
+      background: #2980b9;
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 16px rgba(52, 152, 219, 0.3);
     }
 
     .btn-secondary {
-      background: #f0f0f0;
-      color: #333;
+      background: #ecf0f1;
+      color: #2c3e50;
     }
 
     .btn-secondary:hover {
-      background: #e0e0e0;
+      background: #d5dbdf;
+      transform: translateY(-2px);
     }
 
     .btn-danger {
-      background: #ff6b6b;
+      background: #e74c3c;
       color: white;
     }
 
     .btn-danger:hover {
-      background: #ee5a52;
+      background: #c0392b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(231, 76, 60, 0.3);
     }
 
     .btn-success {
-      background: #51cf66;
+      background: #27ae60;
       color: white;
     }
 
     .btn-success:hover {
-      background: #40c057;
+      background: #229954;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(39, 174, 96, 0.3);
     }
 
     .cattle-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .cattle-item {
-      background: #f8f9fa;
-      padding: 15px;
-      border-radius: 5px;
-      border-left: 4px solid #667eea;
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 5px solid #3498db;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.3s ease;
+      border: 1px solid #e1e8ed;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
     .cattle-item:hover {
-      background: #e9ecef;
-      transform: translateX(5px);
+      background: white;
+      transform: translateX(6px);
+      border-left-color: #2980b9;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
     }
 
     .cattle-item h3 {
-      color: #667eea;
-      margin-bottom: 5px;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-size: 1.1em;
+      font-weight: 700;
     }
 
     .cattle-info {
-      font-size: 0.9em;
-      color: #666;
+      font-size: 0.85em;
+      color: #7f8c8d;
     }
 
     .cattle-info span {
       display: inline-block;
-      margin-right: 15px;
+      margin-right: 16px;
       margin-top: 5px;
     }
 
     .skin-color-preview {
       display: inline-block;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 2px solid #333;
-      margin-right: 5px;
+      border: 2px solid #bdc3c7;
+      margin-right: 6px;
       vertical-align: middle;
     }
 
     .family-tree-container {
-      background: #f8f9fa;
-      border-radius: 8px;
-      padding: 20px;
+      background: #fafbfc;
+      border-radius: 12px;
+      padding: 25px;
       position: relative;
     }
 
     .tree-node {
       background: white;
-      border: 2px solid #667eea;
-      border-radius: 8px;
-      padding: 15px;
+      border: 2px solid #3498db;
+      border-radius: 10px;
+      padding: 18px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
     }
 
     .tree-node h3 {
-      color: #667eea;
-      margin-bottom: 10px;
+      color: #2c3e50;
+      margin-bottom: 12px;
+      font-size: 1.1em;
+      font-weight: 700;
     }
 
     .tree-connection {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 10px 0;
-      padding: 10px;
-      background: rgba(102, 126, 234, 0.1);
-      border-radius: 5px;
+      gap: 12px;
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(52, 152, 219, 0.08) 0%, rgba(52, 152, 219, 0.04) 100%);
+      border-radius: 8px;
       font-size: 0.9em;
+      color: #2c3e50;
+      border-left: 3px solid #3498db;
     }
 
     .tree-connection::before {
       content: '→';
-      color: #667eea;
+      color: #3498db;
       font-weight: bold;
-      font-size: 1.2em;
+      font-size: 1.3em;
     }
 
     .alert {
-      padding: 15px;
-      border-radius: 5px;
+      padding: 16px 18px;
+      border-radius: 8px;
       margin-bottom: 15px;
       display: none;
+      border-left: 4px solid;
     }
 
     .alert-success {
       background: #d4edda;
       color: #155724;
-      border: 1px solid #c3e6cb;
+      border-color: #28a745;
       display: block;
     }
 
     .alert-error {
       background: #f8d7da;
       color: #721c24;
-      border: 1px solid #f5c6cb;
+      border-color: #f5c6cb;
       display: block;
     }
 
     .no-data {
       text-align: center;
-      color: #999;
-      padding: 20px;
+      color: #95a5a6;
+      padding: 30px 20px;
       font-style: italic;
+      font-size: 0.95em;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 25px;
     }
 
     .stat-card {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: white;
-      padding: 15px;
-      border-radius: 8px;
+      padding: 20px;
+      border-radius: 10px;
       text-align: center;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
     }
 
     .stat-card .number {
-      font-size: 2em;
-      font-weight: bold;
-      margin-bottom: 5px;
+      font-size: 2.2em;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .stat-card .label {
-      font-size: 0.9em;
+      font-size: 0.85em;
       opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
     }
 
     .edit-section {
       display: none;
-      background: #f8f9fa;
-      padding: 15px;
-      border-radius: 5px;
-      margin-top: 15px;
-      border: 2px dashed #667eea;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 2px solid #3498db;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
     }
 
     .edit-section.active {
@@ -308,10 +391,11 @@
     }
 
     .message {
-      padding: 15px;
-      border-radius: 5px;
+      padding: 16px 18px;
+      border-radius: 8px;
       margin-bottom: 15px;
       animation: slideIn 0.3s ease;
+      border-left: 4px solid;
     }
 
     @keyframes slideIn {
@@ -327,16 +411,16 @@
 
     .loading {
       text-align: center;
-      color: #667eea;
+      color: #3498db;
       font-weight: 600;
     }
 
     .spinner {
-      border: 4px solid #f0f0f0;
-      border-top: 4px solid #667eea;
+      border: 4px solid #ecf0f1;
+      border-top: 4px solid #3498db;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
+      width: 35px;
+      height: 35px;
       animation: spin 1s linear infinite;
       margin: 20px auto;
     }
@@ -350,11 +434,15 @@
 <body>
   <div class="container">
     <header>
-      <h1>🐄 Cattle Family Tree</h1>
-      <p>Manage and visualize your cattle breeding genealogy</p>
+      <h1>Slippery Oaks Herd Registry</h1>
+      <p>Manage and visualize your breeding genealogy</p>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchPage('cattle')">Cattle</button>
+        <button class="nav-tab" onclick="switchPage('horses')">Horses</button>
+      </div>
     </header>
 
-    <main>
+    <main id="cattleView">
       <!-- Left Section: Add/Manage Cattle -->
       <div class="section">
         <h2>Cattle Management</h2>
@@ -393,15 +481,17 @@
 
           <div class="form-group">
             <label for="skincolor">Skin Color *</label>
-            <input type="color" id="skincolor" value="#8B4513" required>
+            <input type="text" id="skincolor" placeholder="e.g., brown, chestnut" value="brown" required>
           </div>
 
           <div class="form-group">
             <label for="gender">Gender *</label>
             <select id="gender" required>
               <option value="">Select Gender</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
+              <option value="Heiffer">Female</option>
+              <option value="Bull">Male</option>
+              <option value="Cow">Female</option>
+              <option value="Steer">Male</option>
             </select>
           </div>
 
@@ -428,6 +518,12 @@
         <!-- Cattle List -->
         <div style="margin-top: 30px;">
           <h3 style="color: #667eea; margin-bottom: 15px;">Cattle List</h3>
+          
+          <!-- Search Bar -->
+          <div class="form-group">
+            <input type="text" id="searchInput" placeholder="Search by ID (Ear Tag)..." onkeyup="filterCattleByID()">
+          </div>
+          
           <div id="cattleList" class="cattle-list">
             <div class="no-data">No cattle added yet. Add one to get started!</div>
           </div>
@@ -458,7 +554,7 @@
 
           <div class="form-group">
             <label for="editSkinColor">Skin Color</label>
-            <input type="color" id="editSkinColor">
+            <input type="text" id="editSkinColor" placeholder="e.g., brown, chestnut">
           </div>
 
           <div class="form-group">
@@ -491,6 +587,153 @@
         </div>
       </div>
     </main>
+
+    <!-- Horses View -->
+    <main id="horsesView" style="display: none;">
+      <!-- Left Section: Add/Manage Horses -->
+      <div class="section">
+        <h2>Horse Management</h2>
+
+        <div id="messageContainerHorses"></div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="number" id="totalHorses">0</div>
+            <div class="label">Total Horses</div>
+          </div>
+          <div class="stat-card">
+            <div class="number" id="totalHorseGenerations">0</div>
+            <div class="label">Generations</div>
+          </div>
+        </div>
+
+        <!-- Add Horse Form -->
+        <div>
+          <h3 style="color: #667eea; margin-bottom: 15px;">Add New Horse</h3>
+
+          <div class="form-group">
+            <label for="eartag-horse">ID/Tag *</label>
+            <input type="text" id="eartag-horse" placeholder="e.g., HRS-2024-001" required>
+          </div>
+
+          <div class="form-group">
+            <label for="name-horse">Name</label>
+            <input type="text" id="name-horse" placeholder="e.g., Thunder">
+          </div>
+
+          <div class="form-group">
+            <label for="dob-horse">Date of Birth *</label>
+            <input type="date" id="dob-horse" required>
+          </div>
+
+          <div class="form-group">
+            <label for="color-horse">Color *</label>
+            <input type="text" id="color-horse" placeholder="e.g., bay, chestnut, gray" value="chestnut" required>
+          </div>
+
+          <div class="form-group">
+            <label for="gender-horse">Gender *</label>
+            <select id="gender-horse" required>
+              <option value="">Select Gender</option>
+              <option value="Mare">Female (Mare)</option>
+              <option value="Stallion">Male (Stallion)</option>
+              <option value="Gelding">Gelding</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mother-horse">Mother (optional)</label>
+            <select id="mother-horse">
+              <option value="">No Mother Selected</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="father-horse">Father (optional)</label>
+            <select id="father-horse">
+              <option value="">No Father Selected</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button class="btn-primary" onclick="addHorse()">Add Horse</button>
+            <button class="btn-secondary" onclick="resetFormHorse()">Reset</button>
+          </div>
+        </div>
+
+        <!-- Horse List -->
+        <div style="margin-top: 30px;">
+          <h3 style="color: #667eea; margin-bottom: 15px;">Horse List</h3>
+          
+          <!-- Search Bar -->
+          <div class="form-group">
+            <input type="text" id="searchInput-horse" placeholder="Search by ID..." onkeyup="filterHorseByID()">
+          </div>
+          
+          <div id="horseList" class="cattle-list">
+            <div class="no-data">No horses added yet. Add one to get started!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section: Family Tree View -->
+      <div class="section">
+        <h2>Family Tree View</h2>
+
+        <div id="familyTreeContainerHorse" class="family-tree-container">
+          <div class="no-data">Select a horse from the list to view family tree</div>
+        </div>
+
+        <!-- Edit Section -->
+        <div id="editSectionHorse" class="edit-section">
+          <h3 style="color: #667eea; margin-bottom: 15px;">Edit Horse</h3>
+
+          <div class="form-group">
+            <label for="editName-horse">Name</label>
+            <input type="text" id="editName-horse">
+          </div>
+
+          <div class="form-group">
+            <label for="editDOB-horse">Date of Birth</label>
+            <input type="date" id="editDOB-horse">
+          </div>
+
+          <div class="form-group">
+            <label for="editColor-horse">Color</label>
+            <input type="text" id="editColor-horse" placeholder="e.g., bay, chestnut, gray">
+          </div>
+
+          <div class="form-group">
+            <label for="editGender-horse">Gender</label>
+            <select id="editGender-horse">
+              <option value="Female">Female (Mare)</option>
+              <option value="Male">Male (Stallion)</option>
+              <option value="Gelding">Gelding</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editMother-horse">Mother</label>
+            <select id="editMother-horse">
+              <option value="">No Mother</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editFather-horse">Father</label>
+            <select id="editFather-horse">
+              <option value="">No Father</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button class="btn-success" onclick="updateHorse()">Save Changes</button>
+            <button class="btn-danger" onclick="deleteHorse()">Delete</button>
+            <button class="btn-secondary" onclick="cancelEditHorse()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
@@ -509,6 +752,9 @@
 
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
+      // Set initial background for cattle view
+      document.body.classList.add('cattle-view');
+      
       // Only load if not in Electron (or as fallback if port not received)
       if (!window.electron) {
         loadCattle();
@@ -549,6 +795,9 @@
             `)
             .join('');
         }
+
+        // Clear search input when reloading
+        document.getElementById('searchInput').value = '';
 
         // Update stats
         document.getElementById('totalCattle').textContent = cattle.length;
@@ -814,8 +1063,42 @@
       document.getElementById('father').value = '';
     }
 
-    function showMessage(text, type) {
-      const container = document.getElementById('messageContainer');
+    function filterCattleByID() {
+      const searchInput = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cattleItems = document.querySelectorAll('.cattle-item');
+      let visibleCount = 0;
+
+      cattleItems.forEach(item => {
+        const eartag = item.textContent.toLowerCase();
+        if (eartag.includes(searchInput)) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Show "no results" message if search doesn't match anything
+      if (visibleCount === 0 && searchInput !== '') {
+        const listContainer = document.getElementById('cattleList');
+        const noResultsMsg = listContainer.querySelector('.no-results');
+        if (!noResultsMsg) {
+          const msg = document.createElement('div');
+          msg.className = 'no-data no-results';
+          msg.textContent = 'No cattle found matching that ID.';
+          listContainer.appendChild(msg);
+        }
+      } else {
+        const noResultsMsg = document.getElementById('cattleList').querySelector('.no-results');
+        if (noResultsMsg) {
+          noResultsMsg.remove();
+        }
+      }
+    }
+
+    function showMessage(text, type, isHorse = false) {
+      const containerId = isHorse ? 'messageContainerHorses' : 'messageContainer';
+      const container = document.getElementById(containerId);
       const messageDiv = document.createElement('div');
       messageDiv.className = `message alert alert-${type}`;
       messageDiv.textContent = text;
@@ -824,6 +1107,331 @@
       setTimeout(() => {
         messageDiv.remove();
       }, 4000);
+    }
+
+    // Page switching function
+    function switchPage(page) {
+      const cattleView = document.getElementById('cattleView');
+      const horsesView = document.getElementById('horsesView');
+      const tabs = document.querySelectorAll('.nav-tab');
+      const body = document.body;
+
+      tabs.forEach(tab => tab.classList.remove('active'));
+      body.classList.remove('cattle-view', 'horse-view');
+
+      if (page === 'cattle') {
+        cattleView.style.display = 'grid';
+        horsesView.style.display = 'none';
+        tabs[0].classList.add('active');
+        body.classList.add('cattle-view');
+      } else if (page === 'horses') {
+        cattleView.style.display = 'none';
+        horsesView.style.display = 'grid';
+        tabs[1].classList.add('active');
+        body.classList.add('horse-view');
+        loadHorses();
+        loadHorseParentOptions();
+      }
+    }
+
+    // Horse management functions
+    let selectedHorseId = null;
+
+    async function loadHorses() {
+      try {
+        const response = await fetch(`${API_URL}/horses`);
+        const horses = await response.json();
+
+        const listContainer = document.getElementById('horseList');
+
+        if (horses.length === 0) {
+          listContainer.innerHTML = '<div class="no-data">No horses added yet. Add one to get started!</div>';
+        } else {
+          listContainer.innerHTML = horses
+            .map(h => `
+              <div class="cattle-item" onclick="selectHorse(${h.id}, event)">
+                <h3>${h.name || 'Unnamed'}</h3>
+                <div class="cattle-info">
+                  <span>
+                    <span class="skin-color-preview" style="background-color: ${h.skin_color};"></span>
+                    ID: ${h.ear_tag}
+                  </span>
+                  <span>DOB: ${new Date(h.date_of_birth).toLocaleDateString()}</span>
+                  <span>Gender: ${h.gender}</span>
+                </div>
+              </div>
+            `)
+            .join('');
+        }
+
+        // Clear search input when reloading
+        document.getElementById('searchInput-horse').value = '';
+
+        // Update stats
+        document.getElementById('totalHorses').textContent = horses.length;
+
+        // Calculate generations
+        const generations = calculateGenerations(horses);
+        document.getElementById('totalHorseGenerations').textContent = generations;
+
+      } catch (error) {
+        showMessage('Error loading horses: ' + error.message, 'error', true);
+      }
+    }
+
+    async function loadHorseParentOptions() {
+      try {
+        const response = await fetch(`${API_URL}/horses`);
+        const horses = await response.json();
+
+        const motherSelect = document.getElementById('mother-horse');
+        const fatherSelect = document.getElementById('father-horse');
+        const editMother = document.getElementById('editMother-horse');
+        const editFather = document.getElementById('editFather-horse');
+
+        const females = horses.filter(h => h.gender === 'Female');
+        const males = horses.filter(h => h.gender === 'Male');
+
+        const femaleOptions = females.map(h => `<option value="${h.id}">${h.name || h.ear_tag}</option>`).join('');
+        const maleOptions = males.map(h => `<option value="${h.id}">${h.name || h.ear_tag}</option>`).join('');
+
+        [motherSelect, editMother].forEach(el => {
+          el.innerHTML = '<option value="">No Mother Selected</option>' + femaleOptions;
+        });
+
+        [fatherSelect, editFather].forEach(el => {
+          el.innerHTML = '<option value="">No Father Selected</option>' + maleOptions;
+        });
+
+      } catch (error) {
+        console.error('Error loading horse parent options:', error);
+      }
+    }
+
+    async function addHorse() {
+      const eartag = document.getElementById('eartag-horse').value.trim();
+      const name = document.getElementById('name-horse').value.trim();
+      const dob = document.getElementById('dob-horse').value;
+      const color = document.getElementById('color-horse').value;
+      const gender = document.getElementById('gender-horse').value;
+      const motherId = document.getElementById('mother-horse').value || null;
+      const fatherId = document.getElementById('father-horse').value || null;
+
+      if (!eartag || !dob || !gender) {
+        showMessage('Please fill in all required fields', 'error', true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/horses`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ear_tag: eartag,
+            name: name || eartag,
+            date_of_birth: dob,
+            skin_color: color,
+            gender,
+            mother_id: motherId ? parseInt(motherId) : null,
+            father_id: fatherId ? parseInt(fatherId) : null
+          })
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error);
+        }
+
+        showMessage('Horse added successfully!', 'success', true);
+        resetFormHorse();
+        loadHorses();
+        loadHorseParentOptions();
+
+      } catch (error) {
+        showMessage('Error adding horse: ' + error.message, 'error', true);
+      }
+    }
+
+    async function selectHorse(id, event) {
+      event.stopPropagation();
+      selectedHorseId = id;
+      loadHorsesFamilyTree(id);
+      loadHorseEditForm(id);
+      document.getElementById('editSectionHorse').classList.add('active');
+    }
+
+    async function loadHorsesFamilyTree(id) {
+      try {
+        const response = await fetch(`${API_URL}/horses/${id}/family`);
+        const data = await response.json();
+
+        let html = `
+          <div class="tree-node">
+            <h3>${data.name || 'Unnamed'}</h3>
+            <div class="cattle-info">
+              <span>
+                <span class="skin-color-preview" style="background-color: ${data.skin_color};"></span>
+                ID: ${data.ear_tag}
+              </span>
+              <br>
+              <span>DOB: ${new Date(data.date_of_birth).toLocaleDateString()}</span>
+              <br>
+              <span>Gender: ${data.gender}</span>
+            </div>
+        `;
+
+        if (data.mother || data.father) {
+          html += '<div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #e0e0e0;"><strong>Parents:</strong>';
+          
+          if (data.mother) {
+            html += `
+              <div class="tree-connection">
+                Mother: ${data.mother.name || data.mother.ear_tag} (${data.mother.ear_tag})
+              </div>
+            `;
+          }
+          
+          if (data.father) {
+            html += `
+              <div class="tree-connection">
+                Father: ${data.father.name || data.father.ear_tag} (${data.father.ear_tag})
+              </div>
+            `;
+          }
+          
+          html += '</div>';
+        }
+
+        html += '</div>';
+        document.getElementById('familyTreeContainerHorse').innerHTML = html;
+
+      } catch (error) {
+        showMessage('Error loading family tree: ' + error.message, 'error', true);
+      }
+    }
+
+    async function loadHorseEditForm(id) {
+      try {
+        const response = await fetch(`${API_URL}/horses/${id}`);
+        const horse = await response.json();
+
+        document.getElementById('editName-horse').value = horse.name || '';
+        document.getElementById('editDOB-horse').value = horse.date_of_birth;
+        document.getElementById('editColor-horse').value = horse.skin_color;
+        document.getElementById('editGender-horse').value = horse.gender;
+        document.getElementById('editMother-horse').value = horse.mother_id || '';
+        document.getElementById('editFather-horse').value = horse.father_id || '';
+
+      } catch (error) {
+        showMessage('Error loading horse details: ' + error.message, 'error', true);
+      }
+    }
+
+    async function updateHorse() {
+      if (!selectedHorseId) return;
+
+      const name = document.getElementById('editName-horse').value.trim();
+      const dob = document.getElementById('editDOB-horse').value;
+      const color = document.getElementById('editColor-horse').value;
+      const gender = document.getElementById('editGender-horse').value;
+      const motherId = document.getElementById('editMother-horse').value || null;
+      const fatherId = document.getElementById('editFather-horse').value || null;
+
+      try {
+        const response = await fetch(`${API_URL}/horses/${selectedHorseId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name || 'Unnamed',
+            date_of_birth: dob,
+            skin_color: color,
+            gender,
+            mother_id: motherId ? parseInt(motherId) : null,
+            father_id: fatherId ? parseInt(fatherId) : null
+          })
+        });
+
+        if (!response.ok) throw new Error('Update failed');
+
+        showMessage('Horse updated successfully!', 'success', true);
+        loadHorses();
+        loadHorseParentOptions();
+        cancelEditHorse();
+
+      } catch (error) {
+        showMessage('Error updating horse: ' + error.message, 'error', true);
+      }
+    }
+
+    async function deleteHorse() {
+      if (!selectedHorseId) return;
+
+      if (confirm('Are you sure you want to delete this horse? This action cannot be undone.')) {
+        try {
+          const response = await fetch(`${API_URL}/horses/${selectedHorseId}`, {
+            method: 'DELETE'
+          });
+
+          if (!response.ok) throw new Error('Delete failed');
+
+          showMessage('Horse deleted successfully!', 'success', true);
+          selectedHorseId = null;
+          cancelEditHorse();
+          loadHorses();
+          loadHorseParentOptions();
+
+        } catch (error) {
+          showMessage('Error deleting horse: ' + error.message, 'error', true);
+        }
+      }
+    }
+
+    function cancelEditHorse() {
+      document.getElementById('editSectionHorse').classList.remove('active');
+      document.getElementById('familyTreeContainerHorse').innerHTML = '<div class="no-data">Select a horse from the list to view family tree</div>';
+    }
+
+    function resetFormHorse() {
+      document.getElementById('eartag-horse').value = '';
+      document.getElementById('name-horse').value = '';
+      document.getElementById('dob-horse').value = '';
+      document.getElementById('color-horse').value = '#8B6914';
+      document.getElementById('gender-horse').value = '';
+      document.getElementById('mother-horse').value = '';
+      document.getElementById('father-horse').value = '';
+    }
+
+    function filterHorseByID() {
+      const searchInput = document.getElementById('searchInput-horse').value.toLowerCase().trim();
+      const horseItems = document.querySelectorAll('#horseList .cattle-item');
+      let visibleCount = 0;
+
+      horseItems.forEach(item => {
+        const id = item.textContent.toLowerCase();
+        if (id.includes(searchInput)) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Show "no results" message if search doesn't match anything
+      if (visibleCount === 0 && searchInput !== '') {
+        const listContainer = document.getElementById('horseList');
+        const noResultsMsg = listContainer.querySelector('.no-results');
+        if (!noResultsMsg) {
+          const msg = document.createElement('div');
+          msg.className = 'no-data no-results';
+          msg.textContent = 'No horses found matching that ID.';
+          listContainer.appendChild(msg);
+        }
+      } else {
+        const noResultsMsg = document.getElementById('horseList').querySelector('.no-results');
+        if (noResultsMsg) {
+          noResultsMsg.remove();
+        }
+      }
     }
   </script>
 </body>
