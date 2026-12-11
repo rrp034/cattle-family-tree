@@ -6,4 +6,5 @@ cattle.db
 .vscode
 .idea
 dist/
+herd-registry-dist/
 build/

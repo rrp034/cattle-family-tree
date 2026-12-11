@@ -24,7 +24,7 @@ function startExpressServer() {
     }
     console.log('Connected to SQLite database at:', dbPath);
     
-    // Create table if it doesn't exist
+    // Create tables if they don't exist
     db.run(`
       CREATE TABLE IF NOT EXISTS cattle (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,9 +41,31 @@ function startExpressServer() {
       )
     `, (err) => {
       if (err) {
-        console.error('Table creation error:', err);
+        console.error('Cattle table creation error:', err);
       } else {
         console.log('Cattle table ready');
+      }
+    });
+
+    db.run(`
+      CREATE TABLE IF NOT EXISTS horses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        registration_id TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL,
+        date_of_birth TEXT NOT NULL,
+        coat_color TEXT NOT NULL,
+        gender TEXT NOT NULL,
+        mother_id INTEGER,
+        father_id INTEGER,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (mother_id) REFERENCES horses(id),
+        FOREIGN KEY (father_id) REFERENCES horses(id)
+      )
+    `, (err) => {
+      if (err) {
+        console.error('Horses table creation error:', err);
+      } else {
+        console.log('Horses table ready');
       }
     });
   });
@@ -128,6 +150,82 @@ function startExpressServer() {
     db.get('SELECT COUNT(*) as total FROM cattle', (err, row) => {
       if (err) return res.status(500).json({ error: err.message });
       res.json(row || { total: 0 });
+    });
+  });
+
+  // Horses API Endpoints
+  expressApp.get('/api/horses', (req, res) => {
+    db.all('SELECT * FROM horses ORDER BY created_at DESC', (err, rows) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json(rows || []);
+    });
+  });
+
+  expressApp.post('/api/horses', (req, res) => {
+    const { registration_id, name, date_of_birth, coat_color, gender, mother_id, father_id } = req.body;
+    db.run(
+      `INSERT INTO horses (registration_id, name, date_of_birth, coat_color, gender, mother_id, father_id) 
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [registration_id, name, date_of_birth, coat_color, gender, mother_id || null, father_id || null],
+      function(err) {
+        if (err) return res.status(400).json({ error: err.message });
+        res.json({ id: this.lastID, message: 'Horse added successfully' });
+      }
+    );
+  });
+
+  expressApp.get('/api/horses/:id', (req, res) => {
+    db.get('SELECT * FROM horses WHERE id = ?', [req.params.id], (err, row) => {
+      if (err) return res.status(500).json({ error: err.message });
+      if (!row) return res.status(404).json({ error: 'Horse not found' });
+      res.json(row);
+    });
+  });
+
+  expressApp.get('/api/horses/:id/family', (req, res) => {
+    const id = req.params.id;
+    db.get('SELECT * FROM horses WHERE id = ?', [id], (err, horse) => {
+      if (err) return res.status(500).json({ error: err.message });
+      if (!horse) return res.status(404).json({ error: 'Horse not found' });
+
+      let result = { ...horse, parents: {}, offspring: [] };
+
+      // Get parents
+      if (horse.mother_id) {
+        db.get('SELECT * FROM horses WHERE id = ?', [horse.mother_id], (err, mother) => {
+          if (!err && mother) result.parents.mother = mother;
+        });
+      }
+      if (horse.father_id) {
+        db.get('SELECT * FROM horses WHERE id = ?', [horse.father_id], (err, father) => {
+          if (!err && father) result.parents.father = father;
+        });
+      }
+
+      // Get offspring
+      db.all('SELECT * FROM horses WHERE mother_id = ? OR father_id = ?', [id, id], (err, offspring) => {
+        if (!err && offspring) result.offspring = offspring;
+        res.json(result);
+      });
+    });
+  });
+
+  expressApp.put('/api/horses/:id', (req, res) => {
+    const { name, date_of_birth, coat_color, gender, mother_id, father_id } = req.body;
+    db.run(
+      `UPDATE horses SET name = ?, date_of_birth = ?, coat_color = ?, gender = ?, mother_id = ?, father_id = ? WHERE id = ?`,
+      [name, date_of_birth, coat_color, gender, mother_id || null, father_id || null, req.params.id],
+      function(err) {
+        if (err) return res.status(400).json({ error: err.message });
+        res.json({ message: 'Horse updated successfully' });
+      }
+    );
+  });
+
+  expressApp.delete('/api/horses/:id', (req, res) => {
+    db.run('DELETE FROM horses WHERE id = ?', [req.params.id], function(err) {
+      if (err) return res.status(400).json({ error: err.message });
+      res.json({ message: 'Horse deleted successfully' });
     });
   });
 
@@ -220,7 +318,7 @@ function createMenu() {
       label: 'Help',
       submenu: [
         {
-          label: 'About Cattle Family Tree',
+          label: 'About Slippery Oaks Herd Registry',
           click: () => {
             if (mainWindow) {
               mainWindow.webContents.send('show-about');

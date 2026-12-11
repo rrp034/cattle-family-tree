@@ -32,7 +32,7 @@
   },
   "build": {
     "appId": "com.cattlefamilytree.app",
-    "productName": "Cattle Family Tree",
+    "productName": "Slippery Oaks Herd Registry",
     "files": [
       "main.js",
       "preload.js",
@@ -64,7 +64,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Cattle Family Tree"
+      "shortcutName": "Slippery Oaks Herd Registry"
     },
     "mac": {
       "target": [
