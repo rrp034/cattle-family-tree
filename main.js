@@ -14,6 +14,7 @@ function startExpressServer() {
   expressApp.use(cors());
   expressApp.use(bodyParser.json());
   expressApp.use(express.static(path.join(__dirname, 'public')));
+  expressApp.use('/img', express.static(path.join(__dirname, 'public', 'img')));
 
   // Initialize database
   const dbPath = path.join(app.getPath('userData'), 'cattle.db');
