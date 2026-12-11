@@ -235,6 +235,8 @@ function startExpressServer() {
     console.log(`Express server running on port ${port}`);
     if (mainWindow) {
       mainWindow.webContents.send('server-port', port);
+      // Load from localhost server to properly serve static assets
+      mainWindow.loadURL(`http://localhost:${port}`);
     }
   });
 }
@@ -254,14 +256,12 @@ function createWindow() {
     icon: path.join(__dirname, 'assets', 'icon.png')
   });
 
-  // Wait for server to start
-  setTimeout(() => {
-    mainWindow.loadFile(path.join(__dirname, 'public', 'index.html'));
-  }, 1000);
-
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
+
+  // Start server after window is created
+  startExpressServer();
 
   // Open DevTools in development (comment out for production)
   // mainWindow.webContents.openDevTools();
@@ -269,7 +269,6 @@ function createWindow() {
 
 // App event handlers
 app.on('ready', () => {
-  startExpressServer();
   createWindow();
   createMenu();
 });

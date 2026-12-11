@@ -488,10 +488,10 @@
             <label for="gender">Gender *</label>
             <select id="gender" required>
               <option value="">Select Gender</option>
-              <option value="Heiffer">Female</option>
-              <option value="Bull">Male</option>
-              <option value="Cow">Female</option>
-              <option value="Steer">Male</option>
+              <option value="Heiffer">Heiffer</option>
+              <option value="Cow">Cow</option>
+              <option value="Bull">Bull</option>
+              <option value="Steer">Steer</option>
             </select>
           </div>
 
@@ -560,8 +560,10 @@
           <div class="form-group">
             <label for="editGender">Gender</label>
             <select id="editGender">
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
+              <option value="Heiffer">Heiffer</option>
+              <option value="Cow">Cow</option>
+              <option value="Bull">Bull</option>
+              <option value="Steer">Steer</option>
             </select>
           </div>
 
@@ -635,8 +637,8 @@
             <label for="gender-horse">Gender *</label>
             <select id="gender-horse" required>
               <option value="">Select Gender</option>
-              <option value="Mare">Female (Mare)</option>
-              <option value="Stallion">Male (Stallion)</option>
+              <option value="Mare">Mare</option>
+              <option value="Stallion">Stallion</option>
               <option value="Gelding">Gelding</option>
             </select>
           </div>
@@ -706,8 +708,8 @@
           <div class="form-group">
             <label for="editGender-horse">Gender</label>
             <select id="editGender-horse">
-              <option value="Female">Female (Mare)</option>
-              <option value="Male">Male (Stallion)</option>
+              <option value="Mare">Mare</option>
+              <option value="Stallion">Stallion</option>
               <option value="Gelding">Gelding</option>
             </select>
           </div>
@@ -836,8 +838,8 @@
         const editMother = document.getElementById('editMother');
         const editFather = document.getElementById('editFather');
 
-        const females = cattle.filter(c => c.gender === 'Female');
-        const males = cattle.filter(c => c.gender === 'Male');
+        const females = cattle.filter(c => c.gender === 'Heiffer' || c.gender === 'Cow');
+        const males = cattle.filter(c => c.gender === 'Bull' || c.gender === 'Steer');
 
         const femaleOptions = females.map(c => `<option value="${c.id}">${c.name || c.ear_tag}</option>`).join('');
         const maleOptions = males.map(c => `<option value="${c.id}">${c.name || c.ear_tag}</option>`).join('');
@@ -1189,8 +1191,8 @@
         const editMother = document.getElementById('editMother-horse');
         const editFather = document.getElementById('editFather-horse');
 
-        const females = horses.filter(h => h.gender === 'Female');
-        const males = horses.filter(h => h.gender === 'Male');
+        const females = horses.filter(h => h.gender === 'Mare');
+        const males = horses.filter(h => h.gender === 'Stallion' || h.gender === 'Gelding');
 
         const femaleOptions = females.map(h => `<option value="${h.id}">${h.name || h.ear_tag}</option>`).join('');
         const maleOptions = males.map(h => `<option value="${h.id}">${h.name || h.ear_tag}</option>`).join('');
