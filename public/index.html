@@ -495,12 +495,25 @@
 
   <script>
     let selectedCattleId = null;
-    const API_URL = '/api';
+    let API_URL = '/api';
+
+    // Wait for server port from Electron, with fallback to relative URL
+    if (window.electron) {
+      window.electron.ipcRenderer.once('server-port', (port) => {
+        API_URL = `http://localhost:${port}/api`;
+        // Reload data after port is set
+        loadCattle();
+        loadParentOptions();
+      });
+    }
 
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
-      loadCattle();
-      loadParentOptions();
+      // Only load if not in Electron (or as fallback if port not received)
+      if (!window.electron) {
+        loadCattle();
+        loadParentOptions();
+      }
       setMaxDate();
     });
 

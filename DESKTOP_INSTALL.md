@@ -33,6 +33,23 @@ sudo apt install ./Cattle*.deb
 cattle-family-tree  # Run from terminal
 ```
 
+**Note:** If running in a headless Linux environment (without a display), install these system libraries first:
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+  libatk1.0-0t64 libatk-bridge2.0-0t64 \
+  libgtk-3-0 libappindicator3-1 \
+  libgbm1 libdrm2 libasound2t64 \
+  libxkbcommon0 libxrandr2 libxinerama1 libxcursor1 libxcomposite1 \
+  libxss1 libcups2 libnss3
+```
+
+Then start the app with a virtual display:
+```bash
+export DISPLAY=:99 Xvfb :99 -screen 0 1024x768x24 &
+./Cattle\ Family\ Tree-1.0.0.AppImage
+```
+
 ---
 
 ## For Developers (Building the App)
@@ -40,6 +57,16 @@ cattle-family-tree  # Run from terminal
 ### Prerequisites
 - Node.js v14+ (https://nodejs.org/)
 - Git
+
+**Linux-specific Prerequisites** (for development):
+If running on headless Linux or in a container, install system libraries:
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+  libatk1.0-0t64 libatk-bridge2.0-0t64 libgtk-3-0 libappindicator3-1 \
+  libgbm1 libdrm2 libasound2t64 libxkbcommon0 libxrandr2 libxinerama1 \
+  libxcursor1 libxcomposite1 libxss1 libcups2 libnss3 xvfb
+```
 
 ### Quick Start
 
@@ -50,8 +77,24 @@ cd cattle-family-tree
 # Install dependencies
 npm install
 
+# Install and rebuild native modules for Electron
+npm install --save-dev electron-rebuild
+npx electron-rebuild
+
 # Run in development mode (test it!)
 npm run electron
+```
+
+**On headless Linux**, start the virtual display first:
+```bash
+export DISPLAY=:99
+Xvfb :99 -screen 0 1024x768x24 > /dev/null 2>&1 &
+npm run electron
+```
+
+Or use the provided startup script:
+```bash
+./start-electron.sh
 ```
 
 ### Build Installers
@@ -137,6 +180,18 @@ Backups are automatically created - data persists even if app crashes.
 - Run `npm install` again
 - Try `npm run electron`
 
+**Linux: "Missing X server or $DISPLAY" error:**
+- You're running in a headless environment (no display)
+- Install xvfb: `sudo apt-get install xvfb`
+- Start virtual display: `export DISPLAY=:99 && Xvfb :99 -screen 0 1024x768x24 &`
+- Then run the app: `npm run electron`
+- Or use: `./start-electron.sh`
+
+**Linux: "cannot open shared object file" errors:**
+- Missing system libraries
+- Run the prerequisite installation command above
+- Then rebuild: `npx electron-rebuild`
+
 **Data missing:**
 - Check the data folder (paths above)
 - Database should be `cattle.db`
@@ -145,6 +200,7 @@ Backups are automatically created - data persists even if app crashes.
 - Update Node.js to latest version
 - Delete `node_modules/` folder
 - Run `npm install` again
+- Rebuild native modules: `npx electron-rebuild`
 
 **Windows: "Windows Defender SmartScreen" warning:**
 - This is normal for unsigned apps
